@@ -1,17 +1,21 @@
 <title>Ultrakill Speedrun Calculator</title>
 
+
 <style>
-    table, tr, td{
-        border:1px solid black;
-        border-collapse:collapse;
+    table, tr, td {
+        border: 1px solid black;
+        border-collapse: collapse;
     }
-    td{
-        width:33.3%;
-        text-align:center;
+
+    td {
+        width: 6.25%;
+        text-align: center;
     }
+
     tr {
         height: 20px;
     }
+
     th {
         background-color: #c8ccd8
     }
@@ -29,6 +33,7 @@
 <p id="runSubCategory"></p>
 <button onclick="setDefualtLevels()">Set</button>
 <button onclick="addRowToMainTable('')">Add Row</button>
+<button onclick="removeRowFromMainTable()">Remove Row</button>
 
 <script>
     let mainTable = document.getElementById("mainTable");
@@ -36,126 +41,160 @@
     let runSubcategory = document.getElementById("runSubCategory");
 
     function readDropdown(dropdown){
-        return dropdown.options[ dropdown.selectedIndex ].value;
+    return dropdown.options[ dropdown.selectedIndex ].value;
     }
 
     function addRunSubcategory(dropdown,text){
-        let option = document.createElement("option");
-        let optionText = document.createTextNode(text);
-        option.appendChild(optionText);
-        dropdown.appendChild(option);
+    let option = document.createElement("option");
+    let optionText = document.createTextNode(text);
+    option.appendChild(optionText);
+    dropdown.appendChild(option);
     }
     function initRunSubcategoryDropdown(name){
-        let dropdown = document.createElement("select");
-        let dropdownText = document.createTextNode(name);
-        runSubcategory.appendChild(dropdownText);
-        runSubcategory.appendChild(dropdown);
-        dropdown.setAttribute("id","runSubcategoryDropdown");
-        return dropdown;
+    let dropdown = document.createElement("select");
+    let dropdownText = document.createTextNode(name);
+    runSubcategory.appendChild(dropdownText);
+    runSubcategory.appendChild(dropdown);
+    dropdown.setAttribute("id","runSubcategoryDropdown");
+    return dropdown;
     }
     function updateRunSubcategoryDropdown(){
-        let run = readDropdown(runDropdown);
-        runSubcategory.innerHTML = "";
-        if (run == "Layer"){
-            let dropdown = initRunSubcategoryDropdown("Layer: ");
+    let run = readDropdown(runDropdown);
+    runSubcategory.innerHTML = "";
+    if (run == "Layer"){
+    let dropdown = initRunSubcategoryDropdown("Layer: ");
 
-            addRunSubcategory(dropdown,"0: Prelude");
-            addRunSubcategory(dropdown,"1: Limbo");
-            addRunSubcategory(dropdown,"2: Lust");
-            addRunSubcategory(dropdown,"3: Gluttony");
-            addRunSubcategory(dropdown,"4: Greed");
-            addRunSubcategory(dropdown,"5: Wrath");
-            addRunSubcategory(dropdown,"6: Heresy");
-            addRunSubcategory(dropdown,"7: Violence");
-            addRunSubcategory(dropdown,"8: Fraud");
-        }
-        if (run == "Act"){
-            let dropdown = initRunSubcategoryDropdown("Act: ");
+    addRunSubcategory(dropdown,"0: Prelude");
+    addRunSubcategory(dropdown,"1: Limbo");
+    addRunSubcategory(dropdown,"2: Lust");
+    addRunSubcategory(dropdown,"3: Gluttony");
+    addRunSubcategory(dropdown,"4: Greed");
+    addRunSubcategory(dropdown,"5: Wrath");
+    addRunSubcategory(dropdown,"6: Heresy");
+    addRunSubcategory(dropdown,"7: Violence");
+    addRunSubcategory(dropdown,"8: Fraud");
+    }
+    if (run == "Act"){
+    let dropdown = initRunSubcategoryDropdown("Act: ");
 
-            addRunSubcategory(dropdown,"1: Infinite Hyperdeath");
-            addRunSubcategory(dropdown,"2: Imperfect Hatred");
-        }
+    addRunSubcategory(dropdown,"1: Infinite Hyperdeath");
+    addRunSubcategory(dropdown,"2: Imperfect Hatred");
+    }
     }
 
     runDropdown.addEventListener('change',function(){updateRunSubcategoryDropdown()});
 
+    function createRowOperation(button){
+    let newOperation = document.createElement("td");
+    let newOperationButton = document.createElement("button");
+    let newOperationButtonText = document.createTextNode(button);
+    newOperationButton.appendChild(newOperationButtonText);
+    newOperation.appendChild(newOperationButton);
+    return newOperation;
+    }
+
     function addRowToMainTable(level){
-        let newRow = document.createElement("tr");
-        let newData = document.createElement("td");
-        let newData2 = document.createElement("td");
-        let newData3 = document.createElement("td");
-        let newDataNode3 = document.createTextNode(level);
-        newData3.appendChild(newDataNode3);
-        newData.setAttribute("contenteditable","");
-        newData3.setAttribute("contenteditable","");
-        newRow.appendChild(newData);
-        newRow.appendChild(newData2);
-        newRow.appendChild(newData3);
-        mainTable.appendChild(newRow);
+    let newRow = document.createElement("tr");
+    let newData = document.createElement("td");
+    let newData2 = document.createElement("td");
+    let newData3 = document.createElement("td");
+    let newDataNode3 = document.createTextNode(level);
+    newData3.appendChild(newDataNode3);
+    newData.setAttribute("contenteditable","");
+    newData3.setAttribute("contenteditable","");
+
+    newData.setAttribute("style","width:25%;");
+    newData2.setAttribute("style","width:25%;");
+    newData3.setAttribute("style","width:25%;");
+
+    newRow.appendChild(newData);
+    newRow.appendChild(newData2);
+    newRow.appendChild(newData3);
+
+    let newLeft = createRowOperation("<");
+    let newRight = createRowOperation(">");
+    let newRemove = createRowOperation("-");
+    let newAdd = createRowOperation("+");
+
+    newRow.appendChild(newLeft);
+    newRow.appendChild(newRight);
+    newRow.appendChild(newRemove);
+    newRow.appendChild(newAdd);
+
+    mainTable.appendChild(newRow);
+    }
+    function removeRowFromMainTable(){
+    mainTable.removeChild(mainTable.lastChild);
     }
     function clearMainTable(){
-        document.getElementById("mainTable").innerHTML = "";
-        let newRow = document.createElement("tr");
-        let newHeader1 = document.createElement("th");
-        let newHeader2 = document.createElement("th");
-        let newHeader3 = document.createElement("th");
-        let newHeaderNode1 = document.createTextNode("Time");
-        let newHeaderNode2 = document.createTextNode("Total Time");
-        let newHeaderNode3 = document.createTextNode("Level");
-        newHeader1.appendChild(newHeaderNode1);
-        newHeader2.appendChild(newHeaderNode2);
-        newHeader3.appendChild(newHeaderNode3);
-        newRow.appendChild(newHeader1);
-        newRow.appendChild(newHeader2);
-        newRow.appendChild(newHeader3);
-        mainTable.appendChild(newRow);
+    document.getElementById("mainTable").innerHTML = "";
+    let newRow = document.createElement("tr");
+    let newHeader1 = document.createElement("th");
+    let newHeader2 = document.createElement("th");
+    let newHeader3 = document.createElement("th");
+    let newHeaderNode1 = document.createTextNode("Time");
+    let newHeaderNode2 = document.createTextNode("Total Time");
+    let newHeaderNode3 = document.createTextNode("Level");
+    newHeader1.appendChild(newHeaderNode1);
+    newHeader2.appendChild(newHeaderNode2);
+    newHeader3.appendChild(newHeaderNode3);
+    newRow.appendChild(newHeader1);
+    newRow.appendChild(newHeader2);
+    newRow.appendChild(newHeader3);
+
+    for (let i = 0; i < 4; i++){
+    let newBlank = document.createElement("th");
+    newRow.appendChild(newBlank);
+    }
+
+    mainTable.appendChild(newRow);
     }
 
     function addLayer(layerNum, levelCount){
-        for (let i = 0; i < levelCount; i++){
-            addRowToMainTable(layerNum+"-"+(i+1));
-        }
+    for (let i = 0; i < levelCount; i++){
+    addRowToMainTable(layerNum+"-"+(i+1));
+    }
     }
     function setDefualtLevels(){
-        clearMainTable();
-        let run = readDropdown(runDropdown);
-        if (run == "Fraud Full Game"){
-            addLayer(0,5);
-            addLayer(1,4);
-            addLayer(2,4);
-            addLayer(3,2);
-            addLayer(4,4);
-            addLayer(5,4);
-            addLayer(6,2);
-            addLayer(7,4);
-            addLayer(8,4);
-            return;
-        }
-        let runSubcategory = readDropdown(document.getElementById("runSubcategoryDropdown"));
-        if (run == "Layer"){
-            if (runSubcategory == "0: Prelude") { addLayer(0,5); }
-            if (runSubcategory == "1: Limbo") { addLayer(1,4); }
-            if (runSubcategory == "2: Lust") { addLayer(2,4); }
-            if (runSubcategory == "3: Gluttony") { addLayer(3,2); }
-            if (runSubcategory == "4: Greed") { addLayer(4,4); }
-            if (runSubcategory == "5: Wrath") { addLayer(5,4); }
-            if (runSubcategory == "6: Heresy") { addLayer(6,2); }
-            if (runSubcategory == "7: Violence") { addLayer(7,4); }
-            if (runSubcategory == "8: Fraud") { addLayer(8,4); }
-            return;
-        }
-        if (run == "Act"){
-            if (runSubcategory == "1: Infinite Hyperdeath") { 
-                addLayer(1,4);
-                addLayer(2,4);
-                addLayer(3,2);
-            }
-            if (runSubcategory == "2: Imperfect Hatred") { 
-                addLayer(4,4);
-                addLayer(5,4);
-                addLayer(6,2);
-            }
-        }
+    clearMainTable();
+    let run = readDropdown(runDropdown);
+    if (run == "Fraud Full Game"){
+    addLayer(0,5);
+    addLayer(1,4);
+    addLayer(2,4);
+    addLayer(3,2);
+    addLayer(4,4);
+    addLayer(5,4);
+    addLayer(6,2);
+    addLayer(7,4);
+    addLayer(8,4);
+    return;
+    }
+    let runSubcategory = readDropdown(document.getElementById("runSubcategoryDropdown"));
+    if (run == "Layer"){
+    if (runSubcategory == "0: Prelude") { addLayer(0,5); }
+    if (runSubcategory == "1: Limbo") { addLayer(1,4); }
+    if (runSubcategory == "2: Lust") { addLayer(2,4); }
+    if (runSubcategory == "3: Gluttony") { addLayer(3,2); }
+    if (runSubcategory == "4: Greed") { addLayer(4,4); }
+    if (runSubcategory == "5: Wrath") { addLayer(5,4); }
+    if (runSubcategory == "6: Heresy") { addLayer(6,2); }
+    if (runSubcategory == "7: Violence") { addLayer(7,4); }
+    if (runSubcategory == "8: Fraud") { addLayer(8,4); }
+    return;
+    }
+    if (run == "Act"){
+    if (runSubcategory == "1: Infinite Hyperdeath") {
+    addLayer(1,4);
+    addLayer(2,4);
+    addLayer(3,2);
+    }
+    if (runSubcategory == "2: Imperfect Hatred") {
+    addLayer(4,4);
+    addLayer(5,4);
+    addLayer(6,2);
+    }
+    }
     }
 
     clearMainTable();
