@@ -1,9 +1,23 @@
 <title>Ultrakill Speedrun Calculator</title>
+
 <!--
-fix row removing the title
-add calculations
-make buttons work
-yea
+add a change listener to all time inputs
+on fire, add all times
+display as you go
+
+display mode
+
+URL saving:
+?t=[level]_[time]_[level]_[time]...
+level and time will be converted to ASCII then
+to base 62 where 0-9, A-Z, a-z
+(because the highest ascii is 255, the b62
+is always <= 2 digits, so if is one digit
+prefix with a 0 so can read by 2 character
+chunks)
+ex:
+14.031, 0-1, 2:31.432, 6-1 Reset ->
+?t=0n0q0k0m0p0n_0m0j0n0o0w0p0n0k0q0p0o_0s0j0n0W1K1d1r1d1s
 -->
 <style>
     table, tr, td {
@@ -12,7 +26,7 @@ yea
     }
 
     td {
-        width: 6.25%;
+        width: 25%;
         text-align: center;
     }
 
@@ -21,11 +35,16 @@ yea
     }
 
     th {
-        background-color: #c8ccd8
+        background-color: #c8ccd8;
+    }
+
+    p {
+        text-align: center;
     }
 </style>
 
-<table style="margin:0px auto; width:25%" id="mainTable"></table>
+<table style="margin:0px auto; width:35%" id="mainTable"></table>
+<p>Total Time: </p>
 
 <p>
     Run: <select id="runDropdown">
@@ -35,14 +54,22 @@ yea
     </select>
 </p>
 <p id="runSubCategory"></p>
-<button onclick="setDefualtLevels()">Set</button>
-<button onclick="addRowToMainTable('')">Add Row</button>
-<button onclick="removeRowFromMainTable()">Remove Row</button>
-
+<p><button onclick="setDefualtLevels()">Set</button></p>
+<p><button onclick="">Save</button></p>
+<input type="text" id ="copyBox" style="margin: 0 auto; display:block; width: 10%;" />
 <script>
     let mainTable = document.getElementById("mainTable");
     let runDropdown = document.getElementById("runDropdown");
     let runSubcategory = document.getElementById("runSubCategory");
+    let copyBox = document.getElementById("copyBox");
+    
+    copyBox.addEventListener("focus", () => {
+        copyBox.select();
+      });
+
+    function buttonRemovePressed(){
+    alert(this.parentElement);
+    }
 
     function readDropdown(dropdown){
     return dropdown.options[ dropdown.selectedIndex ].value;
@@ -62,9 +89,27 @@ yea
     dropdown.setAttribute("id","runSubcategoryDropdown");
     return dropdown;
     }
+    function insertSecretLevelCheckbox(level){
+    let newBox = document.createElement("input");
+    newBox.setAttribute("type","checkbox");
+    let newText = document.createTextNode(level);
+    runSubcategory.appendChild(newText);
+    runSubcategory.appendChild(newBox);
+
+    let newBreak = document.createElement("br");
+    runSubcategory.appendChild(newBreak);
+    }
     function updateRunSubcategoryDropdown(){
     let run = readDropdown(runDropdown);
     runSubcategory.innerHTML = "";
+    if (run == "Fraud Full Game"){
+    insertSecretLevelCheckbox("0-S");
+    insertSecretLevelCheckbox("1-S");
+    insertSecretLevelCheckbox("2-S");
+    insertSecretLevelCheckbox("4-S");
+    insertSecretLevelCheckbox("5-S");
+    insertSecretLevelCheckbox("7-S");
+    }
     if (run == "Layer"){
     let dropdown = initRunSubcategoryDropdown("Layer: ");
 
@@ -89,46 +134,82 @@ yea
     runDropdown.addEventListener('change',function(){updateRunSubcategoryDropdown()});
 
     function createRowOperation(button){
-    let newOperation = document.createElement("td");
-    let newOperationButton = document.createElement("button");
-    let newOperationButtonText = document.createTextNode(button);
-    newOperationButton.appendChild(newOperationButtonText);
-    newOperation.appendChild(newOperationButton);
+    let newOperation = document.createElement("button");
+    let newOperationText = document.createTextNode(button);
+    newOperation.appendChild(newOperationText);
     return newOperation;
     }
 
-    function addRowToMainTable(level){
+    function addRowToMainTable(level, index = -1,time = ""){
     let newRow = document.createElement("tr");
     let newData = document.createElement("td");
     let newData2 = document.createElement("td");
     let newData3 = document.createElement("td");
     let newDataNode3 = document.createTextNode(level);
+    let newDataNode1 = document.createTextNode(time);
     newData3.appendChild(newDataNode3);
+    newData.appendChild(newDataNode1);
     newData.setAttribute("contenteditable","");
     newData3.setAttribute("contenteditable","");
-
-    newData.setAttribute("style","width:25%;");
-    newData2.setAttribute("style","width:25%;");
-    newData3.setAttribute("style","width:25%;");
 
     newRow.appendChild(newData);
     newRow.appendChild(newData2);
     newRow.appendChild(newData3);
 
+    let operations = document.createElement("td");
+
     let newLeft = createRowOperation("<");
     let newRight = createRowOperation(">");
     let newRemove = createRowOperation("-");
     let newAdd = createRowOperation("+");
+    let newRestart = createRowOperation("R");
 
-    newRow.appendChild(newLeft);
-    newRow.appendChild(newRight);
-    newRow.appendChild(newRemove);
-    newRow.appendChild(newAdd);
-
-    mainTable.appendChild(newRow);
+    newLeft.addEventListener('click', (event) => {
+    var i = 0;
+    let row = event.currentTarget.parentElement.parentElement;
+    var child = row;
+    while( (child = child.previousSibling) != null ) i++;
+    if (i != 1){
+    addRowToMainTable(row.children[2].innerText,i-1,row.children[0].innerText);
+    row.remove();
     }
-    function removeRowFromMainTable(){
-    mainTable.removeChild(mainTable.lastChild);
+    });
+    newRight.addEventListener('click', (event) => {
+    var i = 0;
+    let row = event.currentTarget.parentElement.parentElement;
+    var child = row;
+    while( (child = child.previousSibling) != null ) i++;
+    addRowToMainTable(row.children[2].innerText,i+2,row.children[0].innerText);
+    row.remove();
+    });
+    newRemove.addEventListener('click', (event) => {
+    if (mainTable.children.length != 2){
+    event.currentTarget.parentElement.parentElement.remove();
+    }
+    });
+    newAdd.addEventListener('click', (event) => {
+    var i = 0;
+    var child = event.currentTarget.parentElement.parentElement;
+    while( (child = child.previousSibling) != null ) i++;
+    addRowToMainTable("",i+1);
+    });
+    newRestart.addEventListener('click', (event) => {
+    addRowToMainTable(event.currentTarget.parentElement.parentElement.children[2].innerText + " Restart");
+    });
+
+    operations.appendChild(newLeft);
+    operations.appendChild(newRight);
+    operations.appendChild(newRemove);
+    operations.appendChild(newAdd);
+    operations.appendChild(newRestart);
+
+    newRow.appendChild(operations);
+
+    if (index == -1){
+    mainTable.appendChild(newRow);
+    }else{
+    mainTable.insertBefore(newRow,mainTable.children[index]);
+    }
     }
     function clearMainTable(){
     document.getElementById("mainTable").innerHTML = "";
@@ -146,10 +227,8 @@ yea
     newRow.appendChild(newHeader2);
     newRow.appendChild(newHeader3);
 
-    for (let i = 0; i < 4; i++){
     let newBlank = document.createElement("th");
     newRow.appendChild(newBlank);
-    }
 
     mainTable.appendChild(newRow);
     }
@@ -172,28 +251,53 @@ yea
     addLayer(6,2);
     addLayer(7,4);
     addLayer(8,4);
+    let offset = 0;
+    if (runSubcategory.children[0].checked == true) {
+    addRowToMainTable("0-S",3);
+    offset++;
+    }
+    if (runSubcategory.children[2].checked == true) {
+    addRowToMainTable("1-S",7+offset);
+    offset++;
+    }
+    if (runSubcategory.children[4].checked == true) {
+    addRowToMainTable("2-S",13+offset);
+    offset++;
+    }
+    if (runSubcategory.children[6].checked == true) {
+    addRowToMainTable("4-S",18+offset);
+    offset++;
+    }
+    if (runSubcategory.children[8].checked == true) {
+    addRowToMainTable("5-S",21+offset);
+    offset++;
+    }
+    if (runSubcategory.children[10].checked == true) {
+    addRowToMainTable("7-S",29+offset);
+    offset++;
+    }
     return;
     }
-    let runSubcategory = readDropdown(document.getElementById("runSubcategoryDropdown"));
+    let runSubcategoryValue = readDropdown(document.getElementById("runSubcategoryDropdown"));
     if (run == "Layer"){
-    if (runSubcategory == "0: Prelude") { addLayer(0,5); }
-    if (runSubcategory == "1: Limbo") { addLayer(1,4); }
-    if (runSubcategory == "2: Lust") { addLayer(2,4); }
-    if (runSubcategory == "3: Gluttony") { addLayer(3,2); }
-    if (runSubcategory == "4: Greed") { addLayer(4,4); }
-    if (runSubcategory == "5: Wrath") { addLayer(5,4); }
-    if (runSubcategory == "6: Heresy") { addLayer(6,2); }
-    if (runSubcategory == "7: Violence") { addLayer(7,4); }
-    if (runSubcategory == "8: Fraud") { addLayer(8,4); }
+    if (runSubcategoryValue == "0: Prelude") { addLayer(0,5); }
+    if (runSubcategoryValue == "1: Limbo") { addLayer(1,4); }
+    if (runSubcategoryValue == "2: Lust") { addLayer(2,4); }
+    if (runSubcategoryValue == "3: Gluttony") { addLayer(3,2); }
+    if (runSubcategoryValue == "4: Greed") { addLayer(4,4); }
+    if (runSubcategoryValue == "5: Wrath") { addLayer(5,4); }
+    if (runSubcategoryValue == "6: Heresy") { addLayer(6,2); }
+    if (runSubcategoryValue == "7: Violence") { addLayer(7,4); }
+    if (runSubcategoryValue == "8: Fraud") { addLayer(8,4); }
     return;
     }
     if (run == "Act"){
-    if (runSubcategory == "1: Infinite Hyperdeath") {
+    if (runSubcategoryValue == "1: Infinite Hyperdeath") {
     addLayer(1,4);
     addLayer(2,4);
     addLayer(3,2);
     }
-    if (runSubcategory == "2: Imperfect Hatred") {
+    if (runSubcategoryValue == "2: Imperfect Hatred") {
     addLayer(4,4);
     addLayer(5,4);
     addLayer(6,2);
@@ -202,5 +306,59 @@ yea
     }
 
     clearMainTable();
+    addRowToMainTable("");
     updateRunSubcategoryDropdown();
+
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const times = urlParams.get('t');
+    alert(times);
+
+    const B62ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    function B62Encode(str) {
+      let result = "";
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+    
+        // Ensure the input is a single byte (0-255)
+        if (code > 255) {
+          throw new Error(`Character '${str[i]}' exceeds 1-byte ASCII/Latin-1 range.`);
+        }
+
+        const first = B62ALPHABET[Math.floor(code / 62)];
+        const second = B62ALPHABET[code % 62];
+    
+        result += first + second;
+      }
+      return result;
+    }
+
+    function B62Decode(encodedStr) {
+      if (encodedStr.length % 2 !== 0) {
+        throw new Error("Input string length must be a multiple of 2.");
+      }
+
+      const decodedValues = [];
+
+      for (let i = 0; i < encodedStr.length; i += 2) {
+        const firstChar = encodedStr[i];
+        const secondChar = encodedStr[i + 1];
+
+        const val1 = B62ALPHABET.indexOf(firstChar);
+        const val2 = B62ALPHABET.indexOf(secondChar);
+
+        if (val1 === -1 || val2 === -1) {
+          throw new Error(`Invalid Base62 character found at index ${i}`);
+        }
+
+        // Calculate base-62 value: (first * 62) + second
+        const number = val1 * 62 + val2;
+        decodedValues.push(number);
+      }
+
+      return String.fromCharCode(...decodedValues);
+    }
+
+    alert(B62Encode(times));
+    alert(B62Decode(B62Encode(times)));
 </script>
