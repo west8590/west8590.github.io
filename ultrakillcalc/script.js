@@ -403,7 +403,7 @@ function B62Decode(encodedStr) {
 }
 
 function saveURL() {
-    let URL = "west8590.github.io/?t=";
+    let URL = "west8590.github.io/ultrakillcalc/?t=";
     for (let i = 1; i < mainTable.children.length; i++) {
         URL += B62Encode(mainTable.children[i].children[0].innerText) +
             "_" + B62Encode(mainTable.children[i].children[2].innerText);
