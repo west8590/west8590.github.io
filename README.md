@@ -4,6 +4,7 @@
 <img src="icon.png" width="100px" />
 
 Website for west8590 projects and things.
+All sites have a help button of some kind to explain more features and how to use.
 
 
 ## Sites:
