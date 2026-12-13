@@ -6,9 +6,6 @@
 Website for west8590 projects and things.
 
 
-##Sites
+## Sites:
 
-
-###Ultrakill Speedrun Calculator
-
-<img src="ultrakillcalc\icon.png" width="50px" />
+<img src="ultrakillcalc\icon.png" width="50px" /> Ultrakill Speedrun Calculator
