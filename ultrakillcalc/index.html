@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Ultrakill Speedrun Calculator</title>
+	<link rel="icon" type="image/x-icon" href="./icon.png">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body style="background-color:#383838;color:white">
+        <section id="tableing" class="page active">
+            <h1>Ultrakill Speedrun Calculator</h1>
+	    <img src="icon.png" width="100px" style="display:block; margin: 0 auto" /><br /><br />
+            <table style="margin:0px auto; width:35%;background-color:#3e3e3e" id="mainTable"></table>
+            <h2 style="text-align:center" id="totalTimeLabel">Total Time: </h2>
+        </section>
+
+        <section id="editing" class="page active">
+	    <button style="position:absolute; top:16px; left:16px" onclick="window.location.href = 'https://west8590.github.io'">Home</button>
+            <p>
+                Run: <select id="runDropdown">
+                    <option>Fraud Full Game</option>
+                    <option>Layer</option>
+                    <option>Act</option>
+                </select>
+            </p>
+            <p id="runSubCategory"></p>
+            <p>
+                <button onclick="setDefualtLevels()">Set</button>
+                <button onclick="clearTable()">Clear</button>
+            </p>
+            <p>
+                Display Mode: <input id="saveInDisplayMode" type="checkbox" />
+                <button onclick="saveURL()">Save</button>
+            </p>
+            <input type="text" id="copyBox" style="margin: 0 auto; display:block; width: 10%;color:white;background-color:#3e3e3e" />
+            <p>
+                <button onclick="turnOnHelp()">Help</button>
+                <button onclick="turnOnDisplayMode()">Display</button>
+            </p>
+        </section>
+
+        <section id="displaying" class="page">
+            <p><button onclick="turnOffDisplayMode()">Edit</button></p>
+        </section>
+
+        <section id="helping" class="page">
+            <h1>Help</h1>
+            <h3>Table</h3>
+            <p>
+                Times can be inputted / will be outputted as:<br />
+                sec<br />
+                sec.ms<br />
+                min:sec<br />
+                min:sec.ms<br /><br />
+                The total time column will show the total time as the levels progress.<br /><br />
+                the operations next to each row do:<br />
+                < moves the row up<br />
+                > moves the row down<br />
+                - removes the row<br />
+                + adds a row beneath<br />
+                R adds a "[level name] Restart" to the end of the table<br />
+            </p>
+            <h3>Presets</h3>
+            <p>
+                You can select a preset with the run dropdown.<br />
+                A subcategory selection may appear for:<br />
+                Layer<br />
+                Act<br />
+                Secret Levels<br /><br />
+                Then press set to fill the table.<br /><br />
+                Clear will empty the table.<br />
+            </p>
+            <h3>Display and Save</h3>
+            <p>
+                Display will enable display mode. In display mode:<br />
+                Cells are not editable<br />
+                No other buttons appear besides edit which turns off display mode<br /><br />
+                Save will generate a URL, that when visited, will automatically load the current table.<br />
+                The display checkbox next to it will automatically take you to display mode when visited.<br /><br />
+                <button onclick="turnOffHelp()">Back</button>
+            </p>
+        </section>
+
+        <br />
+        <br />
+        <br />
+        <br />
+        <script src="script.js"></script>
+    </body>
+</html>
