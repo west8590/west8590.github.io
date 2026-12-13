@@ -1,7 +1,8 @@
 # Ultrakill Speedrun Calculator
 
 
-<img src="icon.ico" width="100" style="image-rendering: pixelated">
+<img src="icon.svg" width="100">
+
 ##### west8590.github.io
 
 
