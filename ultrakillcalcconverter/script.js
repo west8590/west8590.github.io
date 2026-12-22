@@ -83,6 +83,9 @@ function convert(){
     }
     if (input.startsWith("west8590.github.io/ultrakillcalc/?")){
         input = input.substr(36,input.length);
+        if (input.endsWith("&d=1")){
+            input = input.substr(0.input.length-4);
+        }
         let urlContents = input.split("_");
         let URL = "grun1.com/utils/timeCalc.html?";
         for (let i = 0; i < urlContents.length; i++){
