@@ -86,7 +86,6 @@ function convert(){
         if (input.endsWith("&d=1")){
             input = input.substr(0,input.length-4);
         }
-        alert(input);
         let urlContents = input.split("_");
         let URL = "grun1.com/utils/timeCalc.html?";
         for (let i = 0; i < urlContents.length; i++){
