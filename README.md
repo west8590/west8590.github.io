@@ -7,11 +7,12 @@
 <img src="icon.png" width="100px" />
 
 Website made by west8590 for tools for Ultrakill.
+Note: I mostly code in C++ therefore my code is not perfect, but it works.
 
 ## Tools:
 
-### Ultrakill Speedrun Calculator
+### Speedrun Calculator
 
-### Ultrakill Calculator Converter
+### Speedrun Calculator Converter
 
-<img src="ultrakillcalc\icon.png" width="50px" />
+### Completion Checklist
