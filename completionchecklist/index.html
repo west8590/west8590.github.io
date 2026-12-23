@@ -2,14 +2,32 @@
 <html lang="en">
     <head>
         <title>Ultrakill Tools</title>
-	    <link rel="icon" type="image/x-icon" href="./icon.png">
+	<link rel="icon" type="image/x-icon" href="./icon.png">
         <link rel="stylesheet" href="style.css">
     </head>
 
     <body style="background-color:#383838;color:white">
+        <button style="position:absolute; top:16px; left:16px" onclick="window.location.href = 'https://west8590.github.io'">Home</button>
         <h1>Completion Checklist</h1>
         <img src="icon.png" width="100px" style="display:block; margin: 0 auto" /><br /><br />
-        
+        <p><button>Collapse All</button><button>Expand All</button></p>
+        <p id="checklist">
+            <div style="margin-left: 40%;" id="Harmless">Harmless <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevels");enableCheckbox("HarmlessWeapons");'>+</button>
+                <div id="HarmlessLevels" style="display:none;">Levels <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevelsPrelude");'>+</button>
+                    <div id="HarmlessLevelsPrelude" style="display:none;">Prelude <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevelsPrelude01");'>+</button>
+                        <div id="HarmlessLevelsPrelude01" style="display:none;">0-1 <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevelsPrelude01PRank");'>+</button>
+                            <div id="HarmlessLevelsPrelude01PRank" style="display:none;">P-Rank <input type="checkbox" /></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="HarmlessWeapons" style="display:none;">Weapons <input type="checkbox" /><button>+</button></div>
+            </div>
+            <div style="margin-left: 40%;" id="Lenient">Lenient <input type="checkbox" /><button>+</button></div>
+            <div style="margin-left: 40%;" id="Standard">Standard <input type="checkbox" /><button>+</button></div>
+            <div style="margin-left: 40%;" id="Violent">Violent <input type="checkbox" /><button>+</button></div>
+            <div style="margin-left: 40%;" id="Brutal">Brutal <input type="checkbox" /><button>+</button></div>
+        </p>
+        <p>save box here or whatever</p>
         <script src="script.js"></script>
     </body>
 </html>
