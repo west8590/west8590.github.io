@@ -10,24 +10,700 @@
         <button style="position:absolute; top:16px; left:16px" onclick="window.location.href = 'https://west8590.github.io'">Home</button>
         <h1>Completion Checklist</h1>
         <img src="icon.png" width="100px" style="display:block; margin: 0 auto" /><br /><br />
-        <p><button>Collapse All</button><button>Expand All</button></p>
-        <p id="checklist">
-            <div style="margin-left: 40%;" id="Harmless">Harmless <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevels");enableCheckbox("HarmlessWeapons");'>+</button>
-                <div id="HarmlessLevels" style="display:none;">Levels <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevelsPrelude");'>+</button>
-                    <div id="HarmlessLevelsPrelude" style="display:none;">Prelude <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevelsPrelude01");'>+</button>
-                        <div id="HarmlessLevelsPrelude01" style="display:none;">0-1 <input type="checkbox" /><button onclick='enableCheckbox("HarmlessLevelsPrelude01PRank");'>+</button>
-                            <div id="HarmlessLevelsPrelude01PRank" style="display:none;">P-Rank <input type="checkbox" /></div>
+        <p>
+            <button onclick="recursiveCollapseAll(document.getElementById('checklist'),true);">Collapse All</button>
+            <button onclick="recursiveExpandAll(document.getElementById('checklist'),true);">Expand All</button>
+            <button onclick="recursiveCheckAll(document.getElementById('checklist'),false,true);">Uncheck All</button>
+            <button onclick="recursiveCheckAll(document.getElementById('checklist'),true,true);">Check All</button>
+        </p>
+        <h3 id="totalChecked"></h3><br /><!--challenges, soul orbs, unlockable cheats, and weapons are for every difficulty-->
+        <div id="checklist">
+            <div style="margin-left: 40%;">Harmless <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                <div style="display:none;">Levels <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Prelude <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-5 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Infinite Hyperdeath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Limbo <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">1-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Lust <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">2-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Gluttony <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">3-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">3-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Imperfect Hatred <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Greed <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">4-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Wrath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">5-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Heresy <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">6-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">6-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Godfist Suicide <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Violence <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">7-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Fraud <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">8-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Encores <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">1-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Prime Sanctums <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">P-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">P-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                </div>
+                <div style="display:none;">Cybergrind Wave 50 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+            </div>
+            <div style="margin-left: 40%;">Lenient <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                <div style="display:none;">Levels <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Prelude <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-5 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Infinite Hyperdeath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Limbo <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">1-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Lust <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">2-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Gluttony <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">3-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">3-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Imperfect Hatred <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Greed <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">4-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Wrath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">5-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Heresy <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">6-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">6-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Godfist Suicide <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Violence <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">7-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Fraud <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">8-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Encores <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">1-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Prime Sanctums <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">P-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">P-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                </div>
+                <div style="display:none;">Cybergrind Wave 50 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+            </div>
+            <div style="margin-left: 40%;">Standard <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                <div style="display:none;">Levels <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Prelude <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-5 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Infinite Hyperdeath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Limbo <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">1-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Lust <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">2-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Gluttony <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">3-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">3-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Imperfect Hatred <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Greed <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">4-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Wrath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">5-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Heresy <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">6-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">6-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Godfist Suicide <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Violence <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">7-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Fraud <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">8-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Encores <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">1-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Prime Sanctums <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">P-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">P-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                </div>
+                <div style="display:none;">Cybergrind Wave 50 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+            </div>
+            <div style="margin-left: 40%;">Violent <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                <div style="display:none;">Levels <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Prelude <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-5 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Infinite Hyperdeath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Limbo <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">1-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Lust <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">2-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Gluttony <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">3-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">3-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Imperfect Hatred <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Greed <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">4-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Wrath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">5-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Heresy <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">6-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">6-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Godfist Suicide <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Violence <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">7-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Fraud <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">8-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Encores <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">1-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Prime Sanctums <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">P-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">P-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                </div>
+                <div style="display:none;">Cybergrind Wave 50 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+            </div>
+            <div style="margin-left: 40%;">Brutal <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                <div style="display:none;">Levels <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Prelude <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-5 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Infinite Hyperdeath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Limbo <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">1-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Lust <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">2-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Gluttony <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">3-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">3-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Imperfect Hatred <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Greed <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">4-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Wrath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">5-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Heresy <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">6-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">6-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Godfist Suicide <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Violence <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">7-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Fraud <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">8-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-3 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">8-4 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Encores <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">1-E P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Prime Sanctums <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">P-1 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">P-2 P-Rank <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                </div>
+                <div style="display:none;">Cybergrind Wave 50 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+            </div>
+            <div style="display:block;margin-left:40%">All Difficulties <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                <div style="display:none;">Levels <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Prelude <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">0-S <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">0-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            </div>
+                        </div>
+                        <div style="display:none;">0-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            </div>
+                        </div>
+                        <div style="display:none;">0-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            </div>
+                        </div>
+                        <div style="display:none;">0-4 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            </div>
+                        </div>
+                        <div style="display:none;">0-5 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Infinite Hyperdeath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Limbo <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">1-S <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">1-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">1-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">1-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">1-4 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Lust <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">2-S <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">2-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">2-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">2-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">2-4 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Gluttony <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">3-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">3-2 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Imperfect Hatred <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Greed <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">4-S <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">4-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">4-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">4-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">4-4 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Wrath <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">5-S <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">5-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">5-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">5-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">5-4 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Heresy <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">6-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">6-2 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                    </div>
+                    <div style="display:none;">Godfist Suicide <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Violence <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">7-S <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">7-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">7-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">7-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">7-4 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Fraud <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">8-1 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">8-2 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">8-3 <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                <div style="display:none;">Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                <div style="display:none;">Soul Orbs <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                                    <div style="display:none;">1 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">2 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">3 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">4 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                    <div style="display:none;">5 <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                                </div>
+                            </div>
+                            <div style="display:none;">8-4 Challenge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
                         </div>
                     </div>
                 </div>
-                <div id="HarmlessWeapons" style="display:none;">Weapons <input type="checkbox" /><button>+</button></div>
+                <div style="display:none;">Weapons <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Revolver <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Variants <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Marksman <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Sharpshooter <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Alternate <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">Custom Color <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Shotgun <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Variants <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Pump Charge <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Sawed-On <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Alternate <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">Custom Color <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Nailgun <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Variants <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Overheat  <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Jumpstart <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Alternate <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">Custom Color <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Railcannon <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Variants <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">Screwdriver  <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Malicious <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Alternate <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">Custom Color <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                    <div style="display:none;">Rocket Launcher <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                        <div style="display:none;">Variants <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                            <div style="display:none;">S.R.S Cannon <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                            <div style="display:none;">Firestarter <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        </div>
+                        <div style="display:none;">Alternate <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                        <div style="display:none;">Custom Color <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    </div>
+                </div>
+                <div style="display:none;">Cheats <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">Clash Mode <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    <div style="display:none;">Drone Haunting <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                </div>
+                <div style="display:none;">Sandbox Unlocks <input type="checkbox" onchange="checkboxChanged(this);" /><button onclick='enableDropdown(this);'>+</button>
+                    <div style="display:none;">KITR <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                    <div style="display:none;">Florp <input type="checkbox" onchange="checkboxChanged(this);" /></div>
+                </div>
             </div>
-            <div style="margin-left: 40%;" id="Lenient">Lenient <input type="checkbox" /><button>+</button></div>
-            <div style="margin-left: 40%;" id="Standard">Standard <input type="checkbox" /><button>+</button></div>
-            <div style="margin-left: 40%;" id="Violent">Violent <input type="checkbox" /><button>+</button></div>
-            <div style="margin-left: 40%;" id="Brutal">Brutal <input type="checkbox" /><button>+</button></div>
-        </p>
-        <p>save box here or whatever</p>
+        </div><br />
+        <p><button onclick="saveChecklist()">Save</button></p>
+        <input type="text" id="copyBox" style="margin: 0 auto; display:block; width: 10%;color:white;background-color:#3e3e3e" />
         <script src="script.js"></script>
     </body>
 </html>

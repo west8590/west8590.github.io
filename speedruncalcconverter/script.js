@@ -56,7 +56,7 @@ function convert(){
     if (input.startsWith("grun1.com/utils/timeCalc.html?")){
         input = input.substr(30,input.length);
         let urlContents = input.split("&");
-        let URL = "west8590.github.io/speedruncalc/?t=";
+        let URL = "https://west8590.github.io/speedruncalc/?t=";
         let prevt = false;
 
         for (urlValue of urlContents){
@@ -87,7 +87,7 @@ function convert(){
             input = input.substr(0,input.length-4);
         }
         let urlContents = input.split("_");
-        let URL = "grun1.com/utils/timeCalc.html?";
+        let URL = "https://grun1.com/utils/timeCalc.html?";
         for (let i = 0; i < urlContents.length; i++){
             let curSplit = "";
             if (i % 2 == 0){

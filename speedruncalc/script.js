@@ -403,7 +403,7 @@ function B62Decode(encodedStr) {
 }
 
 function saveURL() {
-    let URL = "west8590.github.io/speedruncalc/?t=";
+    let URL = "https://west8590.github.io/speedruncalc/?t=";
     for (let i = 1; i < mainTable.children.length; i++) {
         URL += B62Encode(mainTable.children[i].children[0].innerText) +
             "_" + B62Encode(mainTable.children[i].children[2].innerText);
