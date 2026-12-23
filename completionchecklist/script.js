@@ -17,6 +17,11 @@ function recountCheckedBoxes() {
     countedCheckboxes = 0;
     recursiveRecountCheckedBoxes(checklist, true);
     totalCheckedText.innerText = countedCheckboxes + "/" + totalCheckboxes + " Checked";
+    if (countedCheckboxes == totalCheckboxes){
+	totalCheckedText.setAttribute("style","background-color:#ffa800;width:10%;margin:0px auto;");
+    }else{
+	totalCheckedText.setAttribute("style","width:10%;margin:0px auto;");
+    }
 }
 function enableDropdown(button) {
     let parent = button.parentElement;

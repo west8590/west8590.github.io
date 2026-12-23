@@ -2,11 +2,13 @@
 
 
 
+## Ultrakill Tools
+
 <img src="icon.png" width="100px" />
 
-Website for west8590 projects and things.
+Website made by west8590 for tools for Ultrakill.
 
-## Stuff:
+## Tools:
 
 ### Ultrakill Speedrun Calculator
 
