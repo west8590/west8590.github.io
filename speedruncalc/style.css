@@ -43,3 +43,7 @@ select {
 .page.active {
     display: block;
 }
+
+.home:hover {
+	opacity:0.75
+}

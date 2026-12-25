@@ -6,3 +6,7 @@ button {
     background-color: #444444;
     color: white;
 }
+
+.home:hover {
+	opacity:0.75
+}
