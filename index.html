@@ -10,16 +10,24 @@
     	    background-color: #444444;
     	    color: white;
 	}
+    .tool {
+        display: block; 
+        position: absolute;
+    }
+    .tool:hover{
+        opacity:0.75;
+    }
     </style>
 
-    <body style="background-color:#383838;color:white;text-align:center">
-        <h1>Ultrakill Tools</h1>
-        <img src="icon.png" width="100px" style="display:block; margin: 0 auto">
-	<h3>Tools:</h3>
-	<p>
-	    <button onclick="window.location.href = 'https://west8590.github.io/speedruncalc'">Speedrun Calculator</button><br />
-	    <button onclick="window.location.href = 'https://west8590.github.io/speedruncalcconverter'">Speedrun Calculator Converter</button><br />
-	    <button onclick="window.location.href = 'https://west8590.github.io/completionchecklist'">Completion Checklist</button>
-	</p>
+    <body style="background-image: url('background.png'); color: white; text-align: center">
+        <p>
+            <img src="title.png" width="640px" style="display: block; position: absolute; top: 64px; left: 128px" />
+            <img src="inittext.png" width="320px" style="display: block; position: absolute; top: 290px; left: 128px" />
+            <img src="v1.png" width="768px" style="display: block; position: absolute; top: 64px; right: 128px" />
+
+            <img src="speedruncalculatorbutton.png" width="512px" class="tool" style="top: 400px; left: 128px" onclick="window.location.href='https://west8590.github.io/speedruncalc'" />
+            <img src="speedruncalculatorconverterbutton.png" width="512px" class="tool" style="top: 500px; left: 128px" onclick="window.location.href='https://west8590.github.io/speedruncalcconverter'" />
+            <img src="completionchecklistbutton.png" width="512px" class="tool" style="top: 600px; left: 128px" onclick="window.location.href='https://west8590.github.io/completionchecklist'" />
+        </p>
     </body>
 </html>
